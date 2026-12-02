@@ -1,11 +1,49 @@
 @import "tailwindcss";
 
-@theme {
-  --color-canvas: #f6efe6;
-  --color-paper: #fffdf9;
-  --color-ink: #261e18;
-  --color-umber: #5e5044;
-  --color-clay: #e2d5c3;
+:root {
+  --ui-canvas: #f4ece1;
+  --ui-paper: #fffdf9;
+  --ui-ink: #1f1915;
+  --ui-umber: #5f5145;
+  --ui-clay: #e2d5c3;
+  --ui-glass: rgb(255 252 247 / 0.78);
+  --ui-glass-strong: rgb(255 252 247 / 0.9);
+  --ui-glass-border: rgb(255 255 255 / 0.28);
+  --ui-menu: rgb(255 252 247 / 0.78);
+  --ui-titlebar: rgb(255 253 249 / 0.72);
+  --ui-glass-shadow: 0 18px 50px -20px rgb(31 25 21 / 0.55);
+  --ui-shadow-window: 0 12px 30px -10px rgb(31 25 21 / 0.22);
+  --ui-shadow-active: 0 28px 60px -18px rgb(31 25 21 / 0.4);
+  --ui-shadow-float: 0 24px 60px -22px rgb(31 25 21 / 0.5);
+  --ui-blur: 24px;
+  --ui-text-base: 16px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --ui-canvas: #141210;
+  --ui-paper: #201c19;
+  --ui-ink: #f5efe6;
+  --ui-umber: #bcae9f;
+  --ui-clay: #3b342d;
+  --ui-glass: rgb(24 22 20 / 0.78);
+  --ui-glass-strong: rgb(32 28 25 / 0.92);
+  --ui-glass-border: rgb(255 255 255 / 0.12);
+  --ui-menu: rgb(22 20 18 / 0.78);
+  --ui-titlebar: rgb(32 28 25 / 0.74);
+  --ui-glass-shadow: 0 20px 60px -22px rgb(0 0 0 / 0.8);
+  --ui-shadow-window: 0 16px 36px -12px rgb(0 0 0 / 0.7);
+  --ui-shadow-active: 0 32px 70px -20px rgb(0 0 0 / 0.85);
+  --ui-shadow-float: 0 28px 70px -24px rgb(0 0 0 / 0.9);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--ui-canvas);
+  --color-paper: var(--ui-paper);
+  --color-ink: var(--ui-ink);
+  --color-umber: var(--ui-umber);
+  --color-clay: var(--ui-clay);
   --color-terracotta: #d96b43;
   --color-terracotta-deep: #8f3a1f;
   --color-marigold: #e5a236;
@@ -22,39 +60,22 @@
   --font-mono: var(--font-jetbrains), "Lucida Console", ui-monospace,
     SFMono-Regular, Menlo, monospace;
 
-  --radius-window: 0.625rem;
-
-  --shadow-window: 0 10px 25px -5px rgb(38 30 24 / 0.08);
-  --shadow-window-active: 0 24px 48px -12px rgb(38 30 24 / 0.18);
-  --shadow-float: 0 18px 50px -18px rgb(38 30 24 / 0.35);
+  --shadow-window: var(--ui-shadow-window);
+  --shadow-window-active: var(--ui-shadow-active);
+  --shadow-float: var(--ui-shadow-float);
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    font-size: var(--ui-text-base);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
 
-  /* Wallpaper lives in CSS so phones never download the 1920px photo. */
-  .desktop-wallpaper {
-    display: none;
-  }
-
-  @media (min-width: 768px) {
-    .desktop-wallpaper {
-      display: block;
-      background-image:
-        linear-gradient(
-          to bottom,
-          rgb(38 30 24 / 0.45),
-          rgb(38 30 24 / 0.08) 42%,
-          rgb(38 30 24 / 0.5)
-        ),
-        url("https://images.unsplash.com/photo-1651890053473-b25f7e1672dd?auto=format&fit=crop&w=1920&q=70");
-      background-position: center;
-      background-size: cover;
-    }
+  .app-wallpaper {
+    display: block;
+    background-attachment: fixed;
   }
 
   body {
@@ -115,6 +136,27 @@
 }
 
 @layer utilities {
+  .glass-panel {
+    border: 1px solid var(--ui-glass-border);
+    background-color: var(--ui-glass);
+    box-shadow: var(--ui-glass-shadow);
+    backdrop-filter: blur(var(--ui-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--ui-blur)) saturate(160%);
+  }
+
+  .glass-bar {
+    border-bottom: 1px solid var(--ui-glass-border);
+    background-color: var(--ui-menu);
+    backdrop-filter: blur(var(--ui-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--ui-blur)) saturate(160%);
+  }
+
+  .glass-titlebar {
+    background-color: var(--ui-titlebar);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+
   .scroll-window {
     scrollbar-width: thin;
     scrollbar-color: var(--color-clay) transparent;
@@ -135,7 +177,18 @@
     background-clip: padding-box;
   }
 
-  .mobile-tabbar {
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  .icon-shadow {
+    filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.32));
+  }
+
+  .desktop-icon-grid {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5, 104px);
+  }
+
+  @media (max-height: 740px) {
+    .desktop-icon-grid {
+      grid-template-rows: repeat(4, 104px);
+    }
   }
 }

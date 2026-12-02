@@ -12,7 +12,7 @@ Kamu bertindak sebagai **Senior Frontend & Creative Developer** yang membangun *
    - Tahap 2: Bangun state management `useWindowStore.ts` untuk antrean tumpukan `z-index` jendela.
    - Tahap 3: Bangun `DesktopShell.tsx`, `MenuBar.tsx`, `BottomDock.tsx`, dan `CultureWindow.tsx` dengan gestur `drag` dan *spring physics* (`motion/react`).
    - Tahap 4: Bangun konten 4 lapisan budaya (`01 Kota Lama`, `02 Pecinan`, `03 Kauman`, `04 Warak Ngendog`), `PhotoGallery.tsx`, dan `WarakExplorer.tsx`.
-   - Tahap 5: Bangun `MobileStackView.tsx` & `BottomTabBar.tsx` untuk layar `< 768px`, lalu lakukan audit aksesibilitas keyboard dan Lighthouse.
+   - Tahap 5: Bangun `MobileShell.tsx` (status bar, home grid, dock, app sheet) untuk layar `< 768px`, lalu lakukan audit aksesibilitas keyboard dan Lighthouse.
 3. **Zero-Destructive Rule:** Jangan pernah menghapus konten sejarah, data kredit fotografer Unsplash, atau mengembalikan skema warna gelap tanpa instruksi eksplisit.
 
 ### 3. Checklist Verifikasi Mandiri Agent

@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig } from "motion/react";
 import { useRef } from "react";
 import { BottomDock } from "@/components/desktop/BottomDock";
 import { CultureWindow } from "@/components/desktop/CultureWindow";
+import { DesktopIcons } from "@/components/desktop/DesktopIcons";
 import { MenuBar } from "@/components/desktop/MenuBar";
 import { WindowContent } from "@/components/desktop/WindowContent";
 import { Wallpaper } from "@/components/ui/Wallpaper";
@@ -21,11 +22,13 @@ export function DesktopShell() {
 
         <MenuBar />
 
+        <DesktopIcons />
+
         <div
           ref={canvasRef}
           role="region"
           aria-label="Meja kerja Semarang OS"
-          className="pointer-events-none absolute inset-0 z-20"
+          className="pointer-events-none absolute inset-x-0 top-7 bottom-0 z-20"
         >
           <AnimatePresence initial={false}>
             {openWindows.map((id) => (

@@ -1,6 +1,14 @@
 export type RegionId = "kota-lama" | "pecinan" | "kauman" | "warak";
 
-export type WindowId = RegionId | "cerita" | "galeri" | "peta" | "kamus";
+export type WindowId =
+  | "finder"
+  | "textedit"
+  | "preview"
+  | "catatan"
+  | "pengaturan"
+  | "peta";
+
+export type DocumentId = "sejarah" | "kamus";
 
 export type PhotoAspect = "landscape" | "portrait" | "square";
 

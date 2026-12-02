@@ -8,6 +8,13 @@ export const REGION_ORDER: RegionId[] = [
   "warak",
 ];
 
+export const REGION_FOLDER_LABEL: Record<RegionId, string> = {
+  "kota-lama": "Kota Lama",
+  pecinan: "Pecinan & Semawis",
+  kauman: "Kauman & Dugderan",
+  warak: "Warak Ngendog",
+};
+
 export const REGIONS: RegionLayer[] = [
   {
     id: "kota-lama",

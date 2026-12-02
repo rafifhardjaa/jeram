@@ -79,4 +79,4 @@ export interface WindowState {
 - **Folder `src/data/`:** Hanya berisi data murni (array/objek TypeScript), dilarang mengimpor komponen React atau hook di dalamnya.
 - **Folder `src/components/desktop/`:** Khusus komponen interaktif layar besar (`>= 768px`) yang menggunakan `motion.div` dengan `drag` dan perhitungan `z-index` dinamis.
 - **Folder `src/components/mobile/`:** Khusus tata letak responsif layar kecil (`< 768px`) tanpa gestur `drag` bebas agar tidak mengganggu *native vertical scroll* pengguna ponsel.
-- **Folder `src/components/widgets/`:** Komponen mandiri yang dapat dirender baik di dalam `CultureWindow` (desktop) maupun di dalam kartu `MobileStackView` (mobile).
+- **Folder `src/components/widgets/`:** Komponen mandiri yang dapat dirender baik di dalam `CultureWindow` (desktop) maupun di dalam app sheet `MobileShell` (mobile).

@@ -45,3 +45,11 @@ export const STORY_BEATS: StoryBeat[] = [
     region: "warak",
   },
 ];
+
+export const SEJARAH_INTRO = [
+  "Semarang tidak dibangun sekali jadi. Kota ini tumbuh berlapis, seperti endapan sungai: kanal dari masa dagang, gang-gang pecinan, serambi masjid, lalu pasar yang berpindah dan kembali lagi. Setiap lapisan meninggalkan bentuknya sendiri pada wajah kota.",
+  "Yang menarik, lapisan-lapisan itu tidak saling menutupi. Mereka berdiri berdampingan. Gereja Blenduk masih beribadah, klenteng Tay Kak Sie masih menyala, Masjid Kauman masih membuka serambinya, dan Warak Ngendog masih dijual setiap Ramadan. Cerita di bawah ini mengikuti enam titik yang membuat kota ini seperti sekarang.",
+];
+
+export const SEJARAH_OUTRO =
+  "Kalau kamu berjalan dari Kota Lama ke arah selatan, kamu bisa merasakan perpindahan itu dalam satu sore. Bata merah berubah jadi lampion, lalu jadi menara masjid, lalu jadi keramaian pasar. Semarang tidak memilih salah satu lapisan. Ia membiarkan semuanya menumpuk, dan itulah yang membuatnya tetap hidup.";

@@ -10,7 +10,8 @@ import type { RegionId } from "@/types/culture";
 
 export function MapWindow() {
   const [selectedId, setSelectedId] = useState<RegionId>("kota-lama");
-  const toggleWindow = useWindowStore((state) => state.toggleWindow);
+  const openWindow = useWindowStore((state) => state.openWindow);
+  const visitRegion = useWindowStore((state) => state.visitRegion);
   const selected = REGION_MAP[selectedId];
 
   return (
@@ -58,10 +59,13 @@ export function MapWindow() {
         <p className="mt-1.5 text-xs leading-5 text-umber">{selected.summary}</p>
         <button
           type="button"
-          onClick={() => toggleWindow(selected.id)}
+          onClick={() => {
+            visitRegion(selected.id);
+            openWindow("finder");
+          }}
           className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 font-mono text-[10px] tracking-[0.04em] text-paper transition hover:bg-umber"
         >
-          Buka jendela {selected.shortTitle}
+          Buka di Finder
           <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </button>
       </div>

@@ -2,6 +2,9 @@
 
 import { useEffect } from "react";
 import { REGION_ORDER } from "@/data/regions";
+import { useNotesStore } from "@/store/useNotesStore";
+import { useSettingsStore } from "@/store/useSettingsStore";
+import { useUIStore } from "@/store/useUIStore";
 import { useWindowStore } from "@/store/useWindowStore";
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -17,62 +20,115 @@ function isTypingTarget(target: EventTarget | null): boolean {
   );
 }
 
+function activeWindow(): ReturnType<typeof useWindowStore.getState>["openWindows"][number] | null {
+  const state = useWindowStore.getState();
+  const visible = state.openWindows.filter(
+    (id) => !state.minimizedWindows.includes(id),
+  );
+
+  return visible.at(-1) ?? null;
+}
+
 export function GlobalShortcuts() {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.metaKey || event.ctrlKey || event.altKey) {
-        return;
-      }
+      const ui = useUIStore.getState();
+      const windows = useWindowStore.getState();
+      const settings = useSettingsStore.getState();
 
-      const state = useWindowStore.getState();
-
-      if (state.activePhotoId) {
-        if (event.key === "Escape") {
-          event.preventDefault();
-          state.closePhoto();
-        } else if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          state.stepPhoto(-1);
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault();
-          state.stepPhoto(1);
-        }
-
-        return;
-      }
-
-      if (isTypingTarget(event.target)) {
-        return;
-      }
-
-      if (!window.matchMedia("(min-width: 768px)").matches) {
+      if ((event.metaKey || event.ctrlKey) && event.code === "Space") {
+        event.preventDefault();
+        ui.toggleSpotlight();
         return;
       }
 
       if (event.key === "Escape") {
-        const activeWindow = [...state.openWindows]
-          .reverse()
-          .find((id) => !state.minimizedWindows.includes(id));
-
-        if (activeWindow) {
+        if (ui.spotlightOpen) {
           event.preventDefault();
-          state.closeWindow(activeWindow);
+          ui.closeSpotlight();
+          return;
+        }
+
+        if (ui.controlCenterOpen) {
+          event.preventDefault();
+          ui.closeControlCenter();
+          return;
+        }
+
+        if (ui.openMenu) {
+          event.preventDefault();
+          ui.setOpenMenu(null);
+          return;
+        }
+
+        if (windows.activePhotoId) {
+          event.preventDefault();
+          windows.closePhoto();
+          return;
+        }
+
+        if (isTypingTarget(event.target)) {
+          return;
+        }
+
+        const current = activeWindow();
+
+        if (current) {
+          event.preventDefault();
+          windows.closeWindow(current);
         }
 
         return;
       }
 
-      const regionIndex = ["1", "2", "3", "4"].indexOf(event.key);
+      const mod = event.metaKey || event.ctrlKey;
+      const alt = event.altKey;
 
-      if (regionIndex !== -1) {
-        event.preventDefault();
-        state.toggleWindow(REGION_ORDER[regionIndex]);
+      if (!mod && !alt) {
         return;
       }
 
-      if (event.key.toLowerCase() === "c") {
+      if (event.code === "KeyW") {
         event.preventDefault();
-        state.toggleWindow("cerita");
+        const current = activeWindow();
+
+        if (current) {
+          windows.closeWindow(current);
+        }
+
+        return;
+      }
+
+      if (event.code === "KeyN") {
+        event.preventDefault();
+        windows.openWindow("catatan");
+        useNotesStore.getState().addNote();
+        return;
+      }
+
+      if (event.code === "Comma") {
+        event.preventDefault();
+        ui.setSettingsPane("display");
+        windows.openWindow("pengaturan");
+        return;
+      }
+
+      if (event.code === "KeyD" && (alt || (mod && event.shiftKey))) {
+        event.preventDefault();
+        settings.toggleTheme();
+        return;
+      }
+
+      if (mod || alt) {
+        const index = ["Digit1", "Digit2", "Digit3", "Digit4"].indexOf(
+          event.code,
+        );
+
+        if (index !== -1) {
+          event.preventDefault();
+          windows.visitRegion(REGION_ORDER[index]);
+          windows.openWindow("finder");
+        }
       }
     }
 

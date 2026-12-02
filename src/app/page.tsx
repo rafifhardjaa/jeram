@@ -1,12 +1,16 @@
+import { ControlCenter } from "@/components/desktop/ControlCenter";
 import { DesktopShell } from "@/components/desktop/DesktopShell";
+import { Spotlight } from "@/components/desktop/Spotlight";
 import { GlobalShortcuts } from "@/components/GlobalShortcuts";
-import { MobileStackView } from "@/components/mobile/MobileStackView";
+import { MobileShell } from "@/components/mobile/MobileShell";
 import { MotionRoot } from "@/components/ui/MotionRoot";
+import { ThemeSync } from "@/components/ui/ThemeSync";
 import { PhotoLightbox } from "@/components/widgets/PhotoLightbox";
 
 export default function Home() {
   return (
     <MotionRoot>
+      <ThemeSync />
       <a
         href="#konten"
         className="sr-only z-[200] rounded-full bg-ink px-4 py-3 font-mono text-xs text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
@@ -21,11 +25,13 @@ export default function Home() {
           <DesktopShell />
         </div>
         <div className="md:hidden">
-          <MobileStackView />
+          <MobileShell />
         </div>
       </main>
 
       <GlobalShortcuts />
+      <ControlCenter />
+      <Spotlight />
       <PhotoLightbox />
     </MotionRoot>
   );

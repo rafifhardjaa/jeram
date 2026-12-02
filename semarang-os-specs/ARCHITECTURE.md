@@ -7,39 +7,60 @@ Aplikasi dibangun menggunakan arsitektur **Client-Interactive Static Site (SSG)*
 ```text
 src/
 ├── app/
-│   ├── layout.tsx          # Root layout, Google Fonts (Fraunces + Plus Jakarta Sans), metadata SEO
-│   ├── page.tsx            # Entry point utama (mengatur switch Desktop OS vs Mobile App View)
-│   ├── privacy-policy/
-│   │   └── page.tsx        # Halaman kebijakan privasi & kredit aset Unsplash
-│   └── globals.css         # Tailwind v4 theme tokens & custom utility classes
+│   ├── layout.tsx          # Root layout, font, metadata, skrip tema pra-paint
+│   ├── page.tsx            # Switch Desktop Shell (>= 768px) vs Mobile OS Shell
+│   ├── privacy-policy/     # Kebijakan privasi & kredit aset Unsplash
+│   └── globals.css         # Token tema terang/gelap, utilitas kaca, wallpaper
 ├── components/
 │   ├── desktop/
 │   │   ├── DesktopShell.tsx     # Meja kerja + MotionConfig + tumpukan jendela
-│   │   ├── MenuBar.tsx          # Bar menu tipis di puncak layar
-│   │   ├── BottomDock.tsx       # Dock ikon di bawah layar
-│   │   └── CultureWindow.tsx    # Wrapper jendela draggable + stackable (Motion)
+│   │   ├── MenuBar.tsx          # Menu File/Edit/View/Window/Bantuan, jam, Spotlight
+│   │   ├── BottomDock.tsx       # Dock dengan pembesaran berbasis jarak kursor
+│   │   ├── DesktopIcons.tsx     # Grid ikon kanan-ke-kiri, bisa diseret dan dirapikan
+│   │   ├── CultureWindow.tsx    # Wrapper jendela draggable, stackable, dan maximizable
+│   │   ├── WindowContent.tsx    # Router id jendela ke aplikasi yang tepat
+│   │   ├── FinderWindow.tsx     # Satu Finder: sidebar, riwayat, cerita, foto, Warak
+│   │   ├── TextEditWindow.tsx   # Satu TextEdit dengan tab dan daftar isi
+│   │   ├── PreviewWindow.tsx    # Galeri foto dengan filmstrip saat lebar
+│   │   ├── NotesWindow.tsx      # Catatan: buat, ubah, hapus, tersimpan lokal
+│   │   ├── SettingsWindow.tsx   # Tampilan dan Tentang Semarang OS
+│   │   ├── Spotlight.tsx        # Pencarian global dengan navigasi papan ketik
+│   │   └── ControlCenter.tsx    # Tema, wallpaper, dan intensitas kaca
 │   ├── mobile/
-│   │   ├── MobileStackView.tsx  # Alur editorial untuk layar < 768px
-│   │   └── BottomTabBar.tsx     # Navigasi kapsul bawah khusus mobile
-│   ├── widgets/
-│   │   ├── PhotoGallery.tsx     # Grid kartu pos Unsplash + Lightbox modal
-│   │   ├── WarakExplorer.tsx    # Mini-app interaktif anatomi Warak Ngendog
-│   │   └── KamusSemarang.tsx    # Widget kosakata & dialek lokal Semarangan
+│   │   └── MobileShell.tsx     # Status bar, home grid, dock, dan app sheet < 768px
+│   ├── widgets/                 # RegionStory, WarakExplorer, galeri, peta, kamus
 │   └── ui/
-│       └── WindowControls.tsx   # Tombol close, minimize, dan badge nomor kawasan
+│       ├── AppIcon.tsx          # Squircle aplikasi, folder, dokumen, foto
+│       ├── ThemeSync.tsx        # Menulis tema, blur, dan skala teks ke <html>
+│       ├── Wallpaper.tsx        # Wallpaper CSS aktif di desktop dan mobile
+│       ├── LiveClock.tsx        # Jam dan tanggal WIB
+│       └── WindowControls.tsx   # Tombol tutup dan minimalkan ala macOS
 ├── data/
-│   ├── regions.ts          # Konten lengkap 01 Kota Lama - 04 Warak Ngendog + URL Unsplash
-│   └── credits.ts          # Daftar atribusi fotografer Unsplash
+│   ├── apps.ts             # Metadata dock dan nama aplikasi per jendela
+│   ├── regions.ts          # Konten 01 Kota Lama sampai 04 Warak Ngendog
+│   ├── story.ts            # Bab sejarah, intro, dan penutup
+│   ├── dictionary.ts       # Kosakata dan contoh percakapan
+│   ├── wallpapers.ts       # Pilihan wallpaper
+│   └── credits.ts          # Atribusi fotografer Unsplash
 ├── store/
-│   └── useWindowStore.ts   # State management urutan z-index, openWindows, activeWindowId
+│   ├── useWindowStore.ts   # Urutan jendela, minimize, foto aktif
+│   ├── useSettingsStore.ts # Tema, wallpaper, blur, skala teks (persist)
+│   ├── useNotesStore.ts    # Catatan pengguna (persist)
+│   └── useUIStore.ts       # Spotlight, Pusat Kontrol, pane Pengaturan
 └── lib/
-    └── utils.ts            # Helper class merging & formatter waktu WIB
+    ├── windows.ts          # Judul, posisi, ukuran, dan ikon tiap jendela
+    ├── useHydrated.ts      # Deteksi hidrasi tanpa setState di effect
+    └── utils.ts            # Class merging dan formatter waktu WIB
 ```
 
 ### 3. Mekanisme Window Stacking (`z-index` Management)
-- State `windowStack: WindowId[]` menyimpan urutan jendela yang sedang terbuka dari lapisan terbawah ke teratas (contoh: `['kota-lama', 'pecinan', 'warak']`).
-- **Aksi `focusWindow(id)`:** Menghapus `id` dari posisi lama dalam array `windowStack` dan memasukkannya ke indeks paling akhir (`[...filtered, id]`). Nilai `z-index` setiap jendela dihitung secara dinamis berdasarkan `BASE_Z_INDEX + stackIndex`.
-- **Aksi `toggleWindow(id)`:** Jika jendela belum terbuka, tambahkan ke akhir array; jika sudah terbuka namun berada di lapisan bawah, panggil `focusWindow(id)`; jika sudah berada di paling atas, minimize atau tutup sesuai interaksi pengguna.
+- `WindowId` adalah aplikasi, bukan kawasan: `finder`, `textedit`, `preview`, `catatan`, `pengaturan`, `peta`. Satu aplikasi hanya punya satu jendela.
+- `openWindows: WindowId[]` menyimpan urutan jendela dari lapisan terbawah ke teratas. `minimizedWindows` menyimpan jendela yang disembunyikan tanpa ditutup.
+- **`focusWindow(id)`:** memindahkan `id` ke akhir array sehingga jendela naik ke tumpukan teratas. `z-index` dihitung dari `20 + urutan`.
+- **`openWindow(id)`:** membuka jendela aplikasi atau memfokuskan yang sudah ada.
+- **Finder** menyimpan `activeRegion`, `regionTrail`, dan `regionIndex`. `visitRegion`, `backRegion`, dan `forwardRegion` mengubah isi jendela yang sama tanpa membuka jendela baru.
+- **TextEdit** menyimpan `activeDoc` (`sejarah` atau `kamus`) untuk tab dokumen.
+- **Tema dan preferensi lain** disimpan terpisah di `useSettingsStore`, sehingga menutup semua jendela tidak menghapus pilihan pengguna.
 
 ### 4. Strategi Optimasi Gambar (Unsplash)
 - Menggunakan `next/image` dengan domain `images.unsplash.com` terdaftar di `next.config.ts`.

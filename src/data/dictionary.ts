@@ -96,3 +96,32 @@ export const DICTIONARY: DictionaryEntry[] = [
       "Drum besar di masjid yang ditabuh sebagai penanda waktu salat. Bunyi dug dari bedug menjadi asal nama Dugderan.",
   },
 ];
+
+export interface ConversationLine {
+  speaker: string;
+  line: string;
+  note?: string;
+}
+
+export const PERCAKAPAN: ConversationLine[] = [
+  {
+    speaker: "Pembeli",
+    line: "Lumpiane isih anget, Mas?",
+    note: "Menanyakan apakah lumpia masih hangat.",
+  },
+  {
+    speaker: "Penjual",
+    line: "Isih, mau digoreng. Arep berapa?",
+    note: "Baru saja digoreng, ditanya jumlah pesanan.",
+  },
+  {
+    speaker: "Pembeli",
+    line: "Loro wae, ditambah wingko babat siji.",
+    note: "Memesan dua lumpia dan satu wingko babat.",
+  },
+  {
+    speaker: "Penjual",
+    line: "Siap. Matur nuwun, Mas.",
+    note: "Ucapan terima kasih yang lazim di Jawa.",
+  },
+];

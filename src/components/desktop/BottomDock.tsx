@@ -1,159 +1,93 @@
 "use client";
 
 import {
-  BookOpen,
-  Egg,
-  Images,
-  Landmark,
-  Map,
-  MoonStar,
-  RotateCcw,
-  ScrollText,
-  Store,
-} from "lucide-react";
-import { REGIONS } from "@/data/regions";
-import { WINDOW_META } from "@/lib/windows";
+  m,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { useRef } from "react";
+import { AppIcon } from "@/components/ui/AppIcon";
+import { DOCK_APPS, type DockApp } from "@/data/apps";
 import { cn } from "@/lib/utils";
 import { useWindowStore } from "@/store/useWindowStore";
-import type { RegionId, WindowId } from "@/types/culture";
-
-const REGION_ICONS: Record<RegionId, typeof Landmark> = {
-  "kota-lama": Landmark,
-  pecinan: Store,
-  kauman: MoonStar,
-  warak: Egg,
-};
-
-const UTILITY_ITEMS: Array<{
-  id: Extract<WindowId, "cerita" | "galeri" | "peta" | "kamus">;
-  label: string;
-  icon: typeof Images;
-}> = [
-  { id: "cerita", label: "Cerita Kota", icon: ScrollText },
-  { id: "galeri", label: "Galeri Foto", icon: Images },
-  { id: "peta", label: "Peta Kota", icon: Map },
-  { id: "kamus", label: "Kamus Semarang", icon: BookOpen },
-];
 
 interface DockIconProps {
-  label: string;
-  active: boolean;
+  app: DockApp;
   open: boolean;
-  accentInk: string;
-  icon: typeof Images;
-  onClick: () => void;
+  mouseX: MotionValue<number>;
+  onOpen: () => void;
 }
 
-function DockIcon({
-  label,
-  active,
-  open,
-  accentInk,
-  icon: Icon,
-  onClick,
-}: DockIconProps) {
+const BASE_SIZE = 46;
+const MAX_SIZE = 64;
+
+function DockIcon({ app, open, mouseX, onOpen }: DockIconProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+
+  const distance = useTransform(mouseX, (x) => {
+    const bounds = ref.current?.getBoundingClientRect();
+
+    if (!bounds || !Number.isFinite(x)) {
+      return 240;
+    }
+
+    return Math.abs(x - (bounds.left + bounds.width / 2));
+  });
+
+  const size = useSpring(
+    useTransform(distance, [0, 110], [MAX_SIZE, BASE_SIZE]),
+    { stiffness: 360, damping: 26, mass: 0.6 },
+  );
+
   return (
-    <button
+    <m.button
+      ref={ref}
       type="button"
-      onClick={onClick}
-      aria-label={active ? `Minimalkan jendela ${label}` : `Buka jendela ${label}`}
-      aria-pressed={open}
-      title={label}
-      className={cn(
-        "group relative grid size-11 shrink-0 place-items-center rounded-[12px] border border-ink/10 bg-paper transition duration-200 ease-out",
-        "hover:-translate-y-1 hover:scale-105 focus-visible:-translate-y-1 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper",
-        active
-          ? "-translate-y-0.5 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.45)]"
-          : "shadow-[0_2px_5px_-2px_rgba(0,0,0,0.35)]",
-      )}
+      onClick={onOpen}
+      aria-label={`Buka ${app.label}`}
+      className="group relative grid shrink-0 place-items-end focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      style={{ width: size, height: size }}
     >
-      <Icon
-        className="size-[18px]"
-        strokeWidth={1.8}
-        style={{ color: accentInk }}
-        aria-hidden="true"
-      />
+      <span className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-10 -translate-x-1/2 rounded-md border border-[var(--ui-glass-border)] bg-[var(--ui-glass-strong)] px-2 py-1 text-[10px] font-semibold whitespace-nowrap text-ink opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+        {app.label}
+      </span>
+      <AppIcon name={app.icon} className="size-full" />
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -bottom-1.5 size-1 rounded-full transition",
-          open ? "bg-ink/70" : "bg-transparent",
+          "absolute -bottom-1 size-1 rounded-full transition",
+          open ? "bg-ink/80" : "bg-transparent",
         )}
       />
-    </button>
+    </m.button>
   );
 }
 
 export function BottomDock() {
   const openWindows = useWindowStore((state) => state.openWindows);
-  const minimizedWindows = useWindowStore((state) => state.minimizedWindows);
-  const toggleWindow = useWindowStore((state) => state.toggleWindow);
-  const resetLayout = useWindowStore((state) => state.resetLayout);
-
-  const activeWindow =
-    [...openWindows]
-      .reverse()
-      .find((windowId) => !minimizedWindows.includes(windowId)) ?? null;
-
-  function isOpen(id: WindowId): boolean {
-    return openWindows.includes(id) && !minimizedWindows.includes(id);
-  }
+  const openWindow = useWindowStore((state) => state.openWindow);
+  const mouseX = useMotionValue(Number.POSITIVE_INFINITY);
 
   return (
-    <footer className="pointer-events-none fixed inset-x-0 bottom-2 z-40 flex justify-center px-3 sm:bottom-3">
-      <div className="pointer-events-auto flex items-end gap-1 rounded-[1.35rem] border border-paper/45 bg-paper/35 p-1.5 shadow-float backdrop-blur-2xl">
-        <nav
-          aria-label="Dock jendela"
-          className="flex min-w-0 items-center gap-1"
-        >
-          {REGIONS.map((region) => (
+    <footer className="pointer-events-none fixed inset-x-0 bottom-1.5 z-40 flex justify-center px-3">
+      <div
+        className="glass-panel pointer-events-auto flex items-end gap-2.5 rounded-2xl px-2.5 py-2"
+        onPointerMove={(event) => mouseX.set(event.clientX)}
+        onPointerLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
+      >
+        <nav aria-label="Dock aplikasi" className="flex items-end gap-2.5">
+          {DOCK_APPS.map((app) => (
             <DockIcon
-              key={region.id}
-              label={`${region.number} ${region.title}`}
-              icon={REGION_ICONS[region.id]}
-              open={isOpen(region.id)}
-              active={activeWindow === region.id}
-              accentInk={region.accentInk}
-              onClick={() => toggleWindow(region.id)}
+              key={app.id}
+              app={app}
+              open={openWindows.includes(app.id)}
+              mouseX={mouseX}
+              onOpen={() => openWindow(app.id)}
             />
           ))}
-
-          <span
-            aria-hidden="true"
-            className="mx-1 h-7 w-px shrink-0 self-center bg-ink/20"
-          />
-
-          {UTILITY_ITEMS.map((item) => {
-            const meta = WINDOW_META[item.id];
-
-            return (
-              <DockIcon
-                key={item.id}
-                label={item.label}
-                icon={item.icon}
-                open={isOpen(item.id)}
-                active={activeWindow === item.id}
-                accentInk={meta.accentInk}
-                onClick={() => toggleWindow(item.id)}
-              />
-            );
-          })}
         </nav>
-
-        <span
-          aria-hidden="true"
-          className="mx-0.5 h-7 w-px shrink-0 self-center bg-ink/20"
-        />
-
-        <button
-          type="button"
-          onClick={resetLayout}
-          aria-label="Atur ulang tata letak jendela"
-          title="Atur ulang tata letak"
-          className="grid size-11 shrink-0 place-items-center rounded-[12px] border border-ink/10 bg-paper text-umber shadow-[0_2px_5px_-2px_rgba(0,0,0,0.35)] transition hover:-translate-y-1 hover:scale-105 hover:text-ink focus-visible:-translate-y-1 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
-        >
-          <RotateCcw className="size-[18px]" aria-hidden="true" />
-        </button>
       </div>
     </footer>
   );

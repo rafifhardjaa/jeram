@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { PHOTO_LIST } from "@/data/credits";
-import type { RegionId, UnsplashPhotoAsset, WindowId } from "@/types/culture";
+import type { RegionId, UnsplashPhotoAsset } from "@/types/culture";
 
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
@@ -27,8 +27,22 @@ const WIB_DATE = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
 });
 
+const WIB_MENU = new Intl.DateTimeFormat("id-ID", {
+  timeZone: "Asia/Jakarta",
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
 export function formatWibTime(date: Date): string {
   return WIB_TIME.format(date).replaceAll(":", ".");
+}
+
+export function formatWibMenu(date: Date): string {
+  return `${WIB_MENU.format(date).replace(",", "")} WIB`;
 }
 
 export function formatWibDate(date: Date): string {
@@ -53,15 +67,4 @@ export function getPhotoIndex(id: string | null): number {
 
 export function getRegionPhotoCount(regionId: RegionId): number {
   return PHOTO_LIST.filter((photo) => photo.region === regionId).length;
-}
-
-const REGION_WINDOW_IDS: RegionId[] = [
-  "kota-lama",
-  "pecinan",
-  "kauman",
-  "warak",
-];
-
-export function isRegionWindow(id: WindowId): id is RegionId {
-  return REGION_WINDOW_IDS.includes(id as RegionId);
 }

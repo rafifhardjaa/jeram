@@ -10,7 +10,9 @@ const jetbrains = JetBrains_Mono({
 
 const siteTitle = "Semarang OS: Kota yang Menumpuk Dirinya";
 const siteDescription =
-  "Jelajahi Kota Lama, Pecinan, Kauman, dan Warak Ngendog dalam meja kerja digital yang bisa digeser dan ditumpuk. Sebuah eksplorasi lapisan budaya Kota Semarang.";
+  "Jelajahi Kota Lama, Pecinan, Kauman, dan Warak Ngendog lewat meja kerja bergaya macOS. Sebuah eksplorasi lapisan budaya Kota Semarang.";
+
+const themeScript = `(function(){try{var raw=localStorage.getItem("semarang-settings");var state=raw?JSON.parse(raw).state:null;var theme=state&&state.theme==="dark"?"dark":"light";document.documentElement.dataset.theme=theme;if(state&&typeof state.textScale==="number"){document.documentElement.style.fontSize=(16*state.textScale)+"px";}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: {
@@ -52,14 +54,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6efe6",
-  colorScheme: "light",
+  themeColor: "#f4ece1",
+  colorScheme: "light dark",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${jetbrains.variable}`}>
+    <html
+      lang="id"
+      className={`${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="bg-canvas text-ink antialiased">{children}</body>
     </html>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { formatWibDate, formatWibTime } from "@/lib/utils";
+import { formatWibDate, formatWibMenu, formatWibTime } from "@/lib/utils";
 
 const listeners = new Set<() => void>();
 let current = 0;
@@ -60,5 +60,20 @@ export function LiveClock({ className, showDate = false }: LiveClockProps) {
         </span>
       ) : null}
     </span>
+  );
+}
+
+export function MenuClock({ className }: { className?: string }) {
+  const timestamp = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const now = timestamp > 0 ? new Date(timestamp) : null;
+
+  return (
+    <time
+      dateTime={now?.toISOString()}
+      className={className}
+      title="Waktu Indonesia Barat"
+    >
+      {now ? formatWibMenu(now) : "Memuat waktu"}
+    </time>
   );
 }
