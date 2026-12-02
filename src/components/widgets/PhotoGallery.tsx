@@ -107,6 +107,7 @@ export function PhotoGallery({
           <button
             type="button"
             onClick={() => openPhoto(photo.id)}
+            title={photo.title}
             className="group block w-full overflow-hidden rounded-xl border border-clay bg-paper text-left shadow-[0_2px_8px_-4px_rgba(38,30,24,0.18)] transition duration-300 hover:-translate-y-0.5 hover:border-umber/40 hover:shadow-window"
           >
             <span

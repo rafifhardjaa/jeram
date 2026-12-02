@@ -70,7 +70,7 @@ export function DesktopIcons() {
             )}
           >
             <AppIcon name={item.icon} className="size-11" />
-            <span className="line-clamp-2 w-[92px] rounded bg-black/25 px-1 py-0.5 text-[9.5px] leading-snug font-medium break-words text-white backdrop-blur-md [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
+            <span className="line-clamp-2 w-[92px] rounded bg-black/75 px-1 py-0.5 text-[9.5px] leading-snug font-medium break-words text-white backdrop-blur-md [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]">
               {item.label}
             </span>
           </m.button>

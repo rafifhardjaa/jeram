@@ -201,7 +201,6 @@ export function MenuBar() {
     <>
       <header
         ref={barRef}
-        aria-label="Menu bar Semarang OS"
         className="glass-bar absolute inset-x-0 top-0 z-50 flex h-7 items-center gap-1 px-2 text-ink"
       >
         <Link

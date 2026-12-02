@@ -119,6 +119,13 @@ export function CultureWindow({
       <div className="scroll-window min-h-0 flex-1 overflow-y-auto bg-paper">
         {children}
       </div>
+
+      {id === "finder" ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-paper via-paper/70 to-transparent"
+        />
+      ) : null}
     </m.section>
   );
 }

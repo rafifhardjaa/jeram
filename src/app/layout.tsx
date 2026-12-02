@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import { PHOTOS } from "@/data/credits";
 import "./globals.css";
 
 const jetbrains = JetBrains_Mono({
@@ -68,6 +69,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link
+          rel="preload"
+          as="image"
+          href={PHOTOS.lawangSewu.url}
+          fetchPriority="high"
+        />
       </head>
       <body className="bg-canvas text-ink antialiased">{children}</body>
     </html>
