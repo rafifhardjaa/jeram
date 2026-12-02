@@ -14,12 +14,12 @@ src/
 │   └── globals.css         # Tailwind v4 theme tokens & custom utility classes
 ├── components/
 │   ├── desktop/
-│   │   ├── DesktopCanvas.tsx    # Area kerja utama + siluet SVG Semarang berlapis
-│   │   ├── TopPillBar.tsx       # Floating pill navbar + jam WIB live + koordinat
-│   │   ├── DesktopIcon.tsx      # Komponen ikon folder/file di desktop
+│   │   ├── DesktopShell.tsx     # Meja kerja + MotionConfig + tumpukan jendela
+│   │   ├── MenuBar.tsx          # Bar menu tipis di puncak layar
+│   │   ├── BottomDock.tsx       # Dock ikon di bawah layar
 │   │   └── CultureWindow.tsx    # Wrapper jendela draggable + stackable (Motion)
 │   ├── mobile/
-│   │   ├── MobileStackView.tsx  # Tampilan kartu menumpuk untuk layar < 768px
+│   │   ├── MobileStackView.tsx  # Alur editorial untuk layar < 768px
 │   │   └── BottomTabBar.tsx     # Navigasi kapsul bawah khusus mobile
 │   ├── widgets/
 │   │   ├── PhotoGallery.tsx     # Grid kartu pos Unsplash + Lightbox modal

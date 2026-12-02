@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig } from "motion/react";
 import { useRef } from "react";
 import { BottomDock } from "@/components/desktop/BottomDock";
 import { CultureWindow } from "@/components/desktop/CultureWindow";
-import { DesktopIcons } from "@/components/desktop/DesktopIcon";
+import { MenuBar } from "@/components/desktop/MenuBar";
 import { WindowContent } from "@/components/desktop/WindowContent";
 import { Wallpaper } from "@/components/ui/Wallpaper";
 import { useWindowStore } from "@/store/useWindowStore";
@@ -19,7 +19,7 @@ export function DesktopShell() {
       <div className="relative h-[100svh] min-h-[640px] overflow-hidden bg-canvas">
         <Wallpaper />
 
-        <DesktopIcons />
+        <MenuBar />
 
         <div
           ref={canvasRef}

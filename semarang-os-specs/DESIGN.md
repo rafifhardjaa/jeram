@@ -31,7 +31,8 @@ Menggabungkan kehangatan palet warna bumi Nusantara yang cerah dan bersahabat (*
 
 ### 4. Bentuk, Elevasi & Motion
 - **Border Radius:**
-  - Window Container: `rounded-2xl` (`16px`) dengan border `1px solid var(--border-subtle)`.
+  - Window Container: `rounded-[10px]` dengan border `1px solid var(--border-subtle)` dan title bar setinggi `36px` berisi dua tombol lampu lalu lintas di kiri.
+  - Menu Bar: bar tipis `36px` di puncak layar, satu-satunya permukaan gelap di meja kerja.
   - Floating Pill Navbar & Tab Bar: `rounded-full` (`9999px`).
   - Kartu Foto Unsplash: `rounded-xl` (`12px`).
 - **Shadow (Tumpukan Kartu):**
@@ -45,7 +46,8 @@ Menggabungkan kehangatan palet warna bumi Nusantara yang cerah dan bersahabat (*
 **Design Read:** dibaca sebagai arsip budaya kota untuk pengunjung baru, bersuara editorial museum, memakai metafora meja kerja OS di atas permukaan kertas hangat.
 
 - **Gradien:** hanya muncul di langit dan perbukitan wallpaper SVG, serta lapisan gelap di kaki foto agar caption tetap terbaca. Fungsinya membangun cakrawala Semarang, bukan hiasan default.
-- **Glassmorphism:** hanya di dock jendela (satu permukaan). Header mobile, tab bar, dan lightbox memakai permukaan opak supaya kontras teks stabil.
+- **Wallpaper:** foto Lawang Sewu asli dari arsip Unsplash, bukan ilustrasi. Dipasang lewat CSS dengan media query supaya ponsel tidak mengunduh berkas 1920px.
+- **Glassmorphism:** hanya di menu bar dan dock (dua permukaan), keduanya chrome yang harus terbaca di atas foto. Header mobile, tab bar, dan lightbox tetap opak.
 - **Elevasi:** `shadow-window` menandai tumpukan jendela, `shadow-float` khusus chrome yang melayang (dock, tab bar, lightbox).
 - **Ikon:** dipilih sesuai isi, yaitu Landmark (Kota Lama), Store (Pecinan), MoonStar (Kauman), Egg (Warak Ngendog, "ngendog" berarti bertelur), ScrollText (cerita), Images (galeri), Map (peta), BookOpen (kamus). Tidak ada ikon dekoratif.
 - **Huruf mono dan label kapital berjarak lebar:** meniru label arsip dan metadata koordinat, alasan karakternya adalah arsip kota.

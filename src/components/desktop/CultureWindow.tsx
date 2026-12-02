@@ -1,9 +1,7 @@
 "use client";
 
 import { m, useDragControls } from "motion/react";
-import { GripHorizontal } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
-import { LayerBadge } from "@/components/ui/LayerBadge";
 import { WindowControls } from "@/components/ui/WindowControls";
 import { getWindowMeta } from "@/lib/windows";
 import { cn } from "@/lib/utils";
@@ -62,40 +60,27 @@ export function CultureWindow({
       }}
       aria-labelledby={`window-title-${id}`}
       className={cn(
-        "pointer-events-auto absolute flex flex-col overflow-hidden rounded-2xl border border-clay bg-paper",
+        "pointer-events-auto absolute flex flex-col overflow-hidden rounded-[10px] border border-clay bg-paper",
         meta.sizeClass,
         isActive ? "shadow-window-active" : "shadow-window",
       )}
     >
       <header
         onPointerDown={(event) => dragControls.start(event)}
-        className="flex shrink-0 cursor-grab touch-none items-center gap-3 border-b border-clay bg-paper/95 px-3 py-2.5 select-none active:cursor-grabbing"
+        className="flex h-9 shrink-0 cursor-grab touch-none items-center border-b border-clay/70 bg-paper px-3 select-none active:cursor-grabbing"
       >
-        <LayerBadge
-          number={meta.badge}
-          softColor={meta.accentSoft}
-          inkColor={meta.accentInk}
-        />
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-mono text-[9px] tracking-[0.16em] text-umber uppercase">
-            {meta.kicker}
-          </p>
-          <h2
-            id={`window-title-${id}`}
-            className="truncate font-display text-lg leading-tight font-semibold text-ink"
-          >
-            {meta.title}
-          </h2>
-        </div>
-        <GripHorizontal
-          className="hidden size-4 shrink-0 text-clay sm:block"
-          aria-hidden="true"
-        />
         <WindowControls
           title={meta.title}
           onMinimize={() => minimizeWindow(id)}
           onClose={() => closeWindow(id)}
         />
+        <h2
+          id={`window-title-${id}`}
+          className="min-w-0 flex-1 truncate px-2 text-center font-display text-[12px] leading-none font-semibold text-ink"
+        >
+          {meta.title}
+        </h2>
+        <span aria-hidden="true" className="w-[38px] shrink-0" />
       </header>
 
       <div className="scroll-window min-h-0 flex-1 overflow-y-auto">

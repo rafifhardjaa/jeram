@@ -13,7 +13,7 @@ export function BrandMark({ className }: BrandMarkProps) {
       )}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 32 32" className="size-7" focusable="false">
+      <svg viewBox="0 0 32 32" className="size-3/4" focusable="false">
         <rect
           x="3"
           y="10"

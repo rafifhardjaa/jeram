@@ -6,14 +6,11 @@ import {
   Images,
   Landmark,
   Map,
-  MapPin,
   MoonStar,
   RotateCcw,
   ScrollText,
   Store,
 } from "lucide-react";
-import { BrandMark } from "@/components/ui/BrandMark";
-import { LiveClock } from "@/components/ui/LiveClock";
 import { REGIONS } from "@/data/regions";
 import { WINDOW_META } from "@/lib/windows";
 import { cn } from "@/lib/utils";
@@ -42,9 +39,7 @@ interface DockIconProps {
   label: string;
   active: boolean;
   open: boolean;
-  accentSoft?: string;
-  accentInk?: string;
-  badge?: string;
+  accentInk: string;
   icon: typeof Images;
   onClick: () => void;
 }
@@ -53,9 +48,7 @@ function DockIcon({
   label,
   active,
   open,
-  accentSoft,
   accentInk,
-  badge,
   icon: Icon,
   onClick,
 }: DockIconProps) {
@@ -67,38 +60,23 @@ function DockIcon({
       aria-pressed={open}
       title={label}
       className={cn(
-        "group relative grid size-11 shrink-0 place-items-center rounded-2xl border transition duration-200 ease-out",
-        "hover:-translate-y-1.5 hover:scale-110 focus-visible:-translate-y-1.5 focus-visible:scale-110",
+        "group relative grid size-11 shrink-0 place-items-center rounded-[12px] border border-ink/10 bg-paper transition duration-200 ease-out",
+        "hover:-translate-y-1 hover:scale-105 focus-visible:-translate-y-1 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper",
         active
-          ? "border-transparent shadow-window text-paper"
-          : open
-            ? "border-transparent text-ink"
-            : "border-clay/70 bg-paper/70 text-umber hover:text-ink",
+          ? "-translate-y-0.5 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.45)]"
+          : "shadow-[0_2px_5px_-2px_rgba(0,0,0,0.35)]",
       )}
-      style={
-        active
-          ? { backgroundColor: accentInk ?? "#261E18" }
-          : open
-            ? { backgroundColor: accentSoft ?? "#F3E4D8", color: accentInk }
-            : undefined
-      }
     >
-      <Icon className="size-[18px]" strokeWidth={1.9} aria-hidden="true" />
-      {badge ? (
-        <span
-          aria-hidden="true"
-          className={cn(
-            "absolute -top-1 -right-1 rounded-full px-1 font-mono text-[8px] leading-tight tracking-[0.04em]",
-            active ? "bg-paper/25 text-paper" : "bg-ink/85 text-paper",
-          )}
-        >
-          {badge}
-        </span>
-      ) : null}
+      <Icon
+        className="size-[18px]"
+        strokeWidth={1.8}
+        style={{ color: accentInk }}
+        aria-hidden="true"
+      />
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -bottom-1 size-1 rounded-full transition",
+          "absolute -bottom-1.5 size-1 rounded-full transition",
           open ? "bg-ink/70" : "bg-transparent",
         )}
       />
@@ -122,45 +100,28 @@ export function BottomDock() {
   }
 
   return (
-    <footer className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 sm:bottom-4">
-      <div className="pointer-events-auto flex max-w-full items-end gap-1 rounded-[1.35rem] border border-clay/90 bg-paper/80 p-1.5 shadow-float backdrop-blur-xl sm:gap-1.5 sm:p-2">
-        <div className="hidden shrink-0 items-center gap-2 pr-2 pl-1 lg:flex">
-          <BrandMark />
-          <div className="flex min-w-0 flex-col">
-            <span className="truncate font-display text-sm leading-none font-bold text-ink">
-              Semarang OS
-            </span>
-            <span className="mt-1 truncate font-mono text-[8px] tracking-[0.14em] text-umber uppercase">
-              Kota yang Menumpuk Dirinya
-            </span>
-          </div>
-        </div>
-
-        <span className="mx-1 hidden h-9 w-px shrink-0 self-center bg-clay lg:block" />
-
+    <footer className="pointer-events-none fixed inset-x-0 bottom-2 z-40 flex justify-center px-3 sm:bottom-3">
+      <div className="pointer-events-auto flex items-end gap-1 rounded-[1.35rem] border border-paper/45 bg-paper/35 p-1.5 shadow-float backdrop-blur-2xl">
         <nav
           aria-label="Dock jendela"
-          className="flex min-w-0 items-center gap-0.5 sm:gap-1"
+          className="flex min-w-0 items-center gap-1"
         >
-          {REGIONS.map((region) => {
-            const Icon = REGION_ICONS[region.id];
+          {REGIONS.map((region) => (
+            <DockIcon
+              key={region.id}
+              label={`${region.number} ${region.title}`}
+              icon={REGION_ICONS[region.id]}
+              open={isOpen(region.id)}
+              active={activeWindow === region.id}
+              accentInk={region.accentInk}
+              onClick={() => toggleWindow(region.id)}
+            />
+          ))}
 
-            return (
-              <DockIcon
-                key={region.id}
-                label={`${region.number} ${region.title}`}
-                icon={Icon}
-                badge={region.number}
-                open={isOpen(region.id)}
-                active={activeWindow === region.id}
-                accentSoft={region.accentSoft}
-                accentInk={region.accentInk}
-                onClick={() => toggleWindow(region.id)}
-              />
-            );
-          })}
-
-          <span className="mx-0.5 h-8 w-px shrink-0 self-center bg-clay" />
+          <span
+            aria-hidden="true"
+            className="mx-1 h-7 w-px shrink-0 self-center bg-ink/20"
+          />
 
           {UTILITY_ITEMS.map((item) => {
             const meta = WINDOW_META[item.id];
@@ -172,7 +133,6 @@ export function BottomDock() {
                 icon={item.icon}
                 open={isOpen(item.id)}
                 active={activeWindow === item.id}
-                accentSoft={meta.accentSoft}
                 accentInk={meta.accentInk}
                 onClick={() => toggleWindow(item.id)}
               />
@@ -180,22 +140,17 @@ export function BottomDock() {
           })}
         </nav>
 
-        <span className="mx-1 hidden h-9 w-px shrink-0 self-center bg-clay xl:block" />
-
-        <div className="hidden shrink-0 flex-col items-end justify-center gap-0.5 self-center pr-1 xl:flex">
-          <LiveClock className="font-mono text-[10px] tracking-[0.06em] text-ink" />
-          <span className="flex items-center gap-1 font-mono text-[9px] tracking-[0.04em] text-umber">
-            <MapPin className="size-3" aria-hidden="true" />
-            06°58&apos;S 110°25&apos;E
-          </span>
-        </div>
+        <span
+          aria-hidden="true"
+          className="mx-0.5 h-7 w-px shrink-0 self-center bg-ink/20"
+        />
 
         <button
           type="button"
           onClick={resetLayout}
           aria-label="Atur ulang tata letak jendela"
           title="Atur ulang tata letak"
-          className="grid size-11 shrink-0 place-items-center self-center rounded-2xl border border-clay bg-paper text-umber transition hover:-translate-y-1.5 hover:scale-110 hover:text-ink focus-visible:-translate-y-1.5 focus-visible:scale-110"
+          className="grid size-11 shrink-0 place-items-center rounded-[12px] border border-ink/10 bg-paper text-umber shadow-[0_2px_5px_-2px_rgba(0,0,0,0.35)] transition hover:-translate-y-1 hover:scale-105 hover:text-ink focus-visible:-translate-y-1 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
         >
           <RotateCcw className="size-[18px]" aria-hidden="true" />
         </button>
