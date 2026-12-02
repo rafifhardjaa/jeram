@@ -1,6 +1,6 @@
 import type { UnsplashPhotoAsset } from "@/types/culture";
 
-const photoQuery = "?auto=format&fit=crop&w=1200&q=80";
+const photoQuery = "?fit=crop&w=1200&q=72&fm=webp";
 
 export const PHOTOS = {
   marba: {

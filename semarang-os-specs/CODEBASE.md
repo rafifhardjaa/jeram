@@ -28,7 +28,7 @@ export type RegionId = "kota-lama" | "pecinan" | "kauman" | "warak";
 
 export interface UnsplashPhotoAsset {
   id: string;
-  url: string; // Format: https://images.unsplash.com/photo-...?auto=format&fit=crop&w=1200&q=80
+  url: string; // Format: https://images.unsplash.com/photo-...?fit=crop&w=1200&q=72&fm=webp
   alt: string;
   title: string;
   caption: string;

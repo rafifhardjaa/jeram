@@ -64,4 +64,4 @@ src/
 
 ### 4. Strategi Optimasi Gambar (Unsplash)
 - Menggunakan `next/image` dengan domain `images.unsplash.com` terdaftar di `next.config.ts`.
-- Setiap aset foto menyertakan parameter query terstandar (`?auto=format&fit=crop&w=1200&q=80`) dan data aspek rasio eksplisit untuk mencegah *Cumulative Layout Shift (CLS)*.
+- Setiap aset foto menyertakan parameter query terstandar (`?fit=crop&w=1200&q=72&fm=webp`) dan data aspek rasio eksplisit untuk mencegah *Cumulative Layout Shift (CLS)*.
