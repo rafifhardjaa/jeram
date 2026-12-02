@@ -26,19 +26,20 @@ export function RegionStory({
       </div>
 
       <div>
-        <h3 className="font-mono text-[10px] tracking-[0.18em] text-umber uppercase">
+        <h3 className="font-display text-[15px] font-semibold text-ink">
           Jejak yang bisa dijumpai
         </h3>
-        <ul className="mt-2 flex flex-wrap gap-1.5">
+        <ul className="mt-2 space-y-1.5">
           {region.highlights.map((highlight) => (
             <li
               key={highlight}
-              className="rounded-full px-2.5 py-1 font-mono text-[10px] tracking-[0.04em]"
-              style={{
-                backgroundColor: region.accentSoft,
-                color: region.accentInk,
-              }}
+              className="flex items-baseline gap-2 text-[13px] leading-5 text-ink"
             >
+              <span
+                aria-hidden="true"
+                className="mt-[7px] size-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: region.accentInk }}
+              />
               {highlight}
             </li>
           ))}
@@ -59,7 +60,7 @@ export function RegionStory({
             className="mt-3"
           />
           <p className="mt-3 text-[10px] leading-4 text-umber">
-            Klik foto untuk membaca cerita dan melihat kredit fotografer di
+            Ketuk foto untuk membaca cerita dan melihat kredit fotografer di
             Unsplash.
           </p>
         </div>

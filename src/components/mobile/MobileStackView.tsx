@@ -7,7 +7,6 @@ import { useState } from "react";
 import { GalleryWindow } from "@/components/desktop/GalleryWindow";
 import { BottomTabBar } from "@/components/mobile/BottomTabBar";
 import { MobileHeader } from "@/components/mobile/MobileHeader";
-import { LayerBadge } from "@/components/ui/LayerBadge";
 import { GoogleMapEmbed } from "@/components/widgets/GoogleMapEmbed";
 import { KamusSemarang } from "@/components/widgets/KamusSemarang";
 import { RegionStory } from "@/components/widgets/RegionStory";
@@ -21,26 +20,28 @@ import type { RegionId } from "@/types/culture";
 
 interface SectionTitleProps {
   index: string;
-  eyebrow: string;
   title: string;
   description?: string;
 }
 
-function SectionTitle({ index, eyebrow, title, description }: SectionTitleProps) {
+function SectionTitle({ index, title, description }: SectionTitleProps) {
   return (
-    <div>
-      <p className="font-mono text-[9px] tracking-[0.18em] text-umber uppercase">
-        <span className="text-ink">{index}</span> · {eyebrow}
-      </p>
-      <h2 className="mt-2 font-display text-3xl leading-[1.08] text-ink">
+    <header className="border-t border-clay pt-3">
+      <div className="flex items-baseline gap-3">
+        <span className="font-mono text-[11px] tracking-[0.06em] text-umber">
+          {index}
+        </span>
+        <span className="h-px flex-1 bg-clay" aria-hidden="true" />
+      </div>
+      <h2 className="mt-3 max-w-[18ch] font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-ink">
         {title}
       </h2>
       {description ? (
-        <p className="mt-2 max-w-prose text-sm leading-6 text-umber">
+        <p className="mt-2 max-w-[36ch] text-[13px] leading-6 text-umber">
           {description}
         </p>
       ) : null}
-    </div>
+    </header>
   );
 }
 
@@ -115,12 +116,12 @@ export function MobileStackView() {
 
       <div className="mx-auto w-full max-w-2xl pb-28">
         <section id="beranda" className="scroll-mt-20 px-4 pt-7 pb-8">
-          <p className="font-mono text-[9px] tracking-[0.18em] text-umber uppercase">
-            Eksplorasi budaya · Semarang
-          </p>
-          <h2 className="mt-3 max-w-[12ch] font-display text-[2.65rem] leading-[1.02] tracking-[-0.03em] text-ink">
+          <h2 className="max-w-[12ch] font-display text-[2.65rem] leading-[1.02] tracking-[-0.03em] text-ink">
             Kota yang Menumpuk Dirinya
           </h2>
+          <p className="mt-3 font-mono text-[10px] tracking-[0.06em] text-umber">
+            06&deg;58&apos;S 110&deg;25&apos;E · Semarang
+          </p>
           <p className="mt-4 text-sm leading-7 text-umber">
             Semarang tumbuh dari lapisan-lapisan yang saling menempel: kanal
             kolonial, gang pecinan, serambi masjid, dan pasar tempat Warak
@@ -155,29 +156,24 @@ export function MobileStackView() {
             Ketuk foto untuk membaca cerita dan melihat kredit fotografer.
           </p>
 
-          <div className="mt-5 grid grid-cols-2 gap-2">
+          <div className="mt-8 border-t border-clay">
             {REGIONS.map((region) => (
               <a
                 key={region.id}
                 href={`#${region.id}`}
-                className="group rounded-xl border border-clay bg-paper p-3 transition active:scale-[0.99]"
+                className="flex items-baseline gap-3 border-b border-clay py-2.5 transition hover:text-ink"
               >
                 <span
-                  className="mb-2 block h-1 w-8 rounded-full"
-                  style={{ backgroundColor: region.accentColor }}
-                  aria-hidden="true"
-                />
-                <span
-                  className="font-mono text-[9px] tracking-[0.12em]"
+                  className="font-mono text-[10px]"
                   style={{ color: region.accentInk }}
                 >
                   {region.number}
                 </span>
-                <span className="mt-0.5 block font-display text-base leading-tight font-semibold text-ink">
+                <span className="flex-1 font-display text-[15px] leading-tight font-semibold text-ink">
                   {region.title}
                 </span>
-                <span className="mt-0.5 block text-[10px] leading-4 text-umber">
-                  {region.subtitle}
+                <span className="font-mono text-[9px] text-umber">
+                  {region.era}
                 </span>
               </a>
             ))}
@@ -187,54 +183,48 @@ export function MobileStackView() {
         <section id="kawasan" className="scroll-mt-20 px-4 py-8">
           <SectionTitle
             index="01"
-            eyebrow="Empat lapisan"
             title="Pilih lapisan ceritanya"
             description="Setiap kawasan punya cerita, foto, dan jejak yang bisa kamu telusuri satu per satu."
           />
 
-          <div className="mt-5 space-y-4">
+          <div className="mt-6 space-y-7">
             {REGIONS.map((region) => (
               <article
                 key={region.id}
                 id={region.id}
-                className="scroll-mt-20 overflow-hidden rounded-2xl border border-clay bg-paper shadow-window"
+                className="scroll-mt-20 border-t border-clay pt-5 first:border-t-0 first:pt-0"
               >
-                <div
-                  className="h-1.5 w-full"
-                  style={{ backgroundColor: region.accentColor }}
-                  aria-hidden="true"
-                />
-                <div className="p-4">
-                  <div className="flex items-start gap-3">
-                    <LayerBadge
-                      number={region.number}
-                      softColor={region.accentSoft}
-                      inkColor={region.accentInk}
-                    />
-                    <div className="min-w-0">
-                      <p className="font-mono text-[9px] tracking-[0.06em] text-umber">
-                        {region.era}
-                      </p>
-                      <h3 className="mt-0.5 font-display text-2xl leading-tight text-ink">
-                        {region.title}
-                      </h3>
-                      <p className="mt-1 text-[11px] leading-4 text-umber">
-                        {region.subtitle}
-                      </p>
-                    </div>
+                <div className="flex items-baseline gap-3">
+                  <span
+                    className="font-display text-[3.2rem] leading-[0.85] tracking-[-0.05em]"
+                    style={{ color: region.accentInk }}
+                    aria-hidden="true"
+                  >
+                    {region.number}
+                  </span>
+                  <div className="min-w-0 pb-1">
+                    <p className="font-mono text-[10px] tracking-[0.04em] text-umber">
+                      {region.era}
+                    </p>
+                    <h3 className="mt-0.5 font-display text-2xl leading-tight text-ink">
+                      {region.title}
+                    </h3>
+                    <p className="mt-1 text-[12px] leading-4 text-umber">
+                      {region.subtitle}
+                    </p>
                   </div>
-
-                  {region.id === "warak" ? (
-                    <WarakExplorer className="mt-4" />
-                  ) : null}
-
-                  <RegionStory
-                    region={region}
-                    showPhotos={region.id !== "warak"}
-                    photoViewport="mobile"
-                    className="mt-4"
-                  />
                 </div>
+
+                {region.id === "warak" ? (
+                  <WarakExplorer className="mt-4" />
+                ) : null}
+
+                <RegionStory
+                  region={region}
+                  showPhotos={region.id !== "warak"}
+                  photoViewport="mobile"
+                  className="mt-4"
+                />
               </article>
             ))}
           </div>
@@ -243,11 +233,10 @@ export function MobileStackView() {
         <section id="cerita" className="scroll-mt-20 px-4 py-8">
           <SectionTitle
             index="02"
-            eyebrow="Garis waktu"
             title="Enam titik yang membentuk kota"
             description="Dari kanal VOC sampai kirab Warak Ngendog, setiap peristiwa menambah lapisan baru pada wajah Semarang."
           />
-          <div className="mt-5 rounded-2xl border border-clay bg-paper p-4 shadow-window">
+          <div className="mt-6">
             <StoryTimeline onSelectRegion={goToRegion} />
           </div>
         </section>
@@ -255,11 +244,10 @@ export function MobileStackView() {
         <section id="galeri" className="scroll-mt-20 px-4 py-8">
           <SectionTitle
             index="03"
-            eyebrow="Arsip visual"
             title="Foto dari empat lapisan"
             description="Kumpulan foto Kota Semarang dari Unsplash, lengkap dengan cerita dan nama fotografernya."
           />
-          <div className="mt-5 overflow-hidden rounded-2xl border border-clay bg-paper shadow-window">
+          <div className="mt-6">
             <GalleryWindow onlyOn="mobile" />
           </div>
         </section>
@@ -267,11 +255,10 @@ export function MobileStackView() {
         <section id="peta" className="scroll-mt-20 px-4 py-8">
           <SectionTitle
             index="04"
-            eyebrow="Peta asli"
             title="Temukan tiap lapisan di peta"
             description="Peta Google asli Kota Semarang. Pilih kawasan untuk memindahkan titik, dan peta baru dimuat saat kamu memintanya agar halaman tetap ringan."
           />
-          <div className="mt-5 rounded-2xl border border-clay bg-paper p-4 shadow-window">
+          <div className="mt-6">
             <div className="flex flex-wrap gap-1.5">
               {REGIONS.map((region) => {
                 const active = region.id === selectedZone;
@@ -337,19 +324,18 @@ export function MobileStackView() {
         <section id="kamus" className="scroll-mt-20 px-4 py-8">
           <SectionTitle
             index="05"
-            eyebrow="Kosakata lokal"
             title="Kamus Semarangan"
             description="Dari dugderan sampai wingko, kenali kata-kata yang tumbuh bersama kota ini."
           />
-          <div className="mt-5 rounded-2xl border border-clay bg-paper p-4 shadow-window">
+          <div className="mt-6">
             <KamusSemarang />
           </div>
         </section>
 
-        <footer className="px-4 pt-6 pb-4">
-          <div className="rounded-2xl border border-clay bg-paper p-5">
+        <footer className="px-4 pt-8 pb-4">
+          <div className="border-t border-clay pt-5">
             <p className="font-display text-2xl text-ink">Semarang OS</p>
-            <p className="mt-2 text-xs leading-5 text-umber">
+            <p className="mt-2 max-w-[42ch] text-xs leading-5 text-umber">
               Proyek eksplorasi budaya Kota Semarang. Seluruh foto berasal dari
               Unsplash dan digunakan dengan kredit lengkap. Tidak ada akun atau
               pelacak iklan. Peta Google hanya dimuat saat kamu menekannya.

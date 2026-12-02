@@ -23,7 +23,7 @@ export function StoryTimeline({ onSelectRegion, className }: StoryTimelineProps)
               className="absolute top-4 -left-[1.6rem] size-2.5 rounded-full ring-4 ring-canvas"
               style={{ backgroundColor: region.accentColor }}
             />
-            <div className="rounded-xl border border-clay bg-paper p-3.5 shadow-window">
+            <div className="pb-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[10px] tracking-[0.08em] text-umber">
                   {String(index + 1).padStart(2, "0")} · {beat.year}
@@ -31,16 +31,16 @@ export function StoryTimeline({ onSelectRegion, className }: StoryTimelineProps)
                 <button
                   type="button"
                   onClick={() => onSelectRegion(beat.region)}
-                  className="inline-flex min-h-8 items-center rounded-full px-2.5 py-1 font-mono text-[9px] tracking-[0.04em] transition hover:brightness-95"
+                  className="inline-flex min-h-11 items-center font-mono text-[9px] tracking-[0.04em] underline decoration-2 underline-offset-4 transition hover:text-ink"
                   style={{
-                    backgroundColor: region.accentSoft,
+                    textDecorationColor: region.accentColor,
                     color: region.accentInk,
                   }}
                 >
                   {region.shortTitle}
                 </button>
               </div>
-              <h3 className="mt-1.5 font-display text-lg leading-snug font-bold text-ink">
+              <h3 className="mt-1 font-display text-lg leading-snug font-bold text-ink">
                 {beat.title}
               </h3>
               <p className="mt-1.5 text-[13px] leading-6 text-umber">
