@@ -71,12 +71,11 @@ export function TopPillBar() {
                 type="button"
                 onClick={() => toggleWindow(region.id)}
                 aria-pressed={opened}
-                aria-label={
+                title={
                   active
-                    ? `${region.number} ${region.title}: minimalkan jendela`
-                    : `${region.number} ${region.title}: buka atau fokuskan jendela`
+                    ? `Minimalkan jendela ${region.number} ${region.title}`
+                    : `Buka atau fokuskan jendela ${region.number} ${region.title}`
                 }
-                title={`${region.number} ${region.title}`}
                 className={cn(
                   "flex h-10 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold transition sm:px-3",
                   active
