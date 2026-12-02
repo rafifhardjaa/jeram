@@ -1,6 +1,6 @@
 export type RegionId = "kota-lama" | "pecinan" | "kauman" | "warak";
 
-export type WindowId = RegionId | "galeri" | "peta" | "kamus";
+export type WindowId = RegionId | "cerita" | "galeri" | "peta" | "kamus";
 
 export type PhotoAspect = "landscape" | "portrait" | "square";
 
@@ -41,6 +41,7 @@ export interface RegionLayer {
   summary: string;
   storyParagraphs: string[];
   highlights: string[];
+  mapQuery: string;
   photos: UnsplashPhotoAsset[];
   defaultPosition: {
     x: number;

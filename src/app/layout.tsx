@@ -1,22 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Fraunces,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
@@ -75,10 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="id"
-      className={`${fraunces.variable} ${jakarta.variable} ${jetbrains.variable}`}
-    >
+    <html lang="id" className={`${jetbrains.variable}`}>
       <body className="bg-canvas text-ink antialiased">{children}</body>
     </html>
   );

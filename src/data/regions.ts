@@ -26,6 +26,7 @@ export const REGIONS: RegionLayer[] = [
       "Kota Lama lahir dari kebutuhan sebuah kota pelabuhan. Pada abad ke-17, VOC membangun benteng dan kanal di sisi utara Semarang. Di dalamnya tumbuh kantor dagang, gudang, gereja, dan rumah tinggal bergaya Indisch, campuran arsitektur Eropa dengan iklim tropis.",
       "Gereja Blenduk menjadi salah satu bangunan yang paling bertahan. Dibangun pada 1753 dengan denah salib Yunani dan kubah tembaga, gereja ini masih digunakan oleh jemaat GPIB Immanuel. Di sekitarnya, Gedung Marba dan deretan ruko tua menjaga garis langit kawasan.",
       "Lawang Sewu berdiri sedikit ke selatan, di kawasan Tugu Muda. Bekas kantor Nederlandsch-Indische Spoorweg Maatschappij ini dibangun pada 1904 sampai 1907. Julukan seribu pintu melekat pada deretan pintu dan jendela tinggi yang membuat bangunan terasa lapang.",
+      "Pada 2018 kawasan ini ditata ulang. Kanal dibersihkan, jalan berbatu dikembalikan, dan fasad gedung tua dipugar satu per satu. Hari ini Kota Lama menjadi tempat orang berjalan sore, berfoto di depan Blenduk, lalu duduk di beranda kafe yang menempati gudang berusia ratusan tahun.",
     ],
     highlights: [
       "Gereja Blenduk",
@@ -34,6 +35,7 @@ export const REGIONS: RegionLayer[] = [
       "Kanal Kota Lama",
       "Kopi di gedung tua",
     ],
+    mapQuery: "Kota Lama Semarang",
     photos: [
       PHOTOS.marba,
       PHOTOS.blenduk,
@@ -60,6 +62,7 @@ export const REGIONS: RegionLayer[] = [
       "Pecinan Semarang tumbuh di sepanjang Gang Pinggir, Gang Lombok, dan Jalan Wotgandul. Sejak abad ke-15, pedagang Tionghoa berperan besar dalam perdagangan kota. Mereka menetap, berdagang, dan membangun klenteng, pasar, serta jaringan komunitas.",
       "Klenteng Tay Kak Sie di Gang Lombok berdiri pada 1746. Awalnya tempat pemujaan Guan Yin, kemudian berkembang menjadi klenteng yang menghormati banyak dewa. Di Simongan, Sam Poo Kong mengenang Laksamana Zheng He yang singgah di Semarang dalam pelayaran besar abad ke-15.",
       "Akulturasi terasa paling jelas di meja makan. Lumpia membungkus rebung dan telur dalam kulit tipis, wingko babat memadukan kelapa dengan ketan, dan tahu pong disajikan dengan petis. Setiap Ramadan dan Imlek, kawasan ini berganti wajah menjadi pasar rakyat yang ramai.",
+      "Sejak 2004, Gang Semawis berubah menjadi pasar kuliner pada akhir pekan. Lampu lampion digantung di atas gang yang sempit, dan pedagang menjajakan makanan yang resepnya diwariskan turun-temurun. Warga dari luar kawasan datang untuk satu alasan sederhana: rasa yang tidak bisa ditemukan di tempat lain.",
     ],
     highlights: [
       "Sam Poo Kong",
@@ -68,6 +71,7 @@ export const REGIONS: RegionLayer[] = [
       "Lumpia",
       "Wingko babat",
     ],
+    mapQuery: "Gang Lombok Semarang",
     photos: [
       PHOTOS.spkRoof,
       PHOTOS.spkStatue,
@@ -94,6 +98,7 @@ export const REGIONS: RegionLayer[] = [
       "Kauman berasal dari kata kaum, sebutan bagi komunitas santri dan ulama yang tinggal di sekitar masjid. Kampung ini tumbuh di sisi barat alun-alun, berdekatan dengan pasar, kantor pemerintahan, dan jalur dagang.",
       "Masjid Agung Semarang, yang lebih dikenal sebagai Masjid Kauman, menjadi pusat spiritual kampung ini. Bangunannya berlapis atap tumpang, dikelilingi 36 pilar, dan telah beberapa kali dipugar. Di halaman dan serambinya, warga berkumpul, mengaji, dan menyiapkan tradisi tahunan.",
       "Dugderan menandai datangnya Ramadan. Namanya berasal dari bunyi dug dari bedug dan der dari meriam yang ditembakkan. Sejak 1881, festival ini mempertemukan pasar rakyat, kirab, dan Warak Ngendog, sehingga Kauman selalu terhubung dengan kawasan lain di Semarang.",
+      "Pasar Johar di seberang masjid pernah menjadi salah satu pasar terbesar di Asia Tenggara. Setelah terbakar pada 2015, bangunannya dibangun kembali dan dibuka bertahap. Kini pedagang lama kembali berjualan di bawah atap beton yang sama, menjaga napas dagang kampung ini tetap hidup.",
     ],
     highlights: [
       "Masjid Kauman",
@@ -102,6 +107,7 @@ export const REGIONS: RegionLayer[] = [
       "Alun-alun Kauman",
       "Kirab budaya",
     ],
+    mapQuery: "Masjid Agung Semarang",
     photos: [PHOTOS.pasarJohar, PHOTOS.pasarJoharArcade],
     defaultPosition: { x: 0.3, y: 0.18 },
   },
@@ -122,6 +128,7 @@ export const REGIONS: RegionLayer[] = [
       "Warak Ngendog adalah makhluk imajiner yang muncul setiap Dugderan. Kepalanya menyerupai naga, tubuhnya seperti buraq, dan kakinya menyerupai kambing. Ketiga bentuk itu dipercaya mewakili Tionghoa, Arab, dan Jawa.",
       "Nama warak sering dikaitkan dengan kata Arab yang berarti suci, sedangkan ngendog dalam bahasa Jawa berarti bertelur. Salah satu tafsirnya, Warak Ngendog mengajak warga menjaga kesucian diri selama Ramadan dan berbagi hasil kepada sesama.",
       "Sejak diperkenalkan pada masa Bupati R.M.T. Purbaningrat, Warak Ngendog menjadi wajah Dugderan. Mainan berbentuk makhluk ini dijual di pasar rakyat, diarak dalam kirab, dan kini menjadi salah satu ikon paling dikenal dari Semarang.",
+      "Warak dibuat dari kertas, kain, dan rangka bambu. Ukurannya bermacam-macam, dari mainan sepanjang telapak tangan sampai patung setinggi orang dewasa. Setiap tahun bentuk dan warnanya berubah mengikuti tangan pembuatnya, tetapi tiga bagian tubuhnya selalu sama: naga, buraq, dan kambing.",
     ],
     highlights: [
       "Kepala naga",
@@ -130,6 +137,7 @@ export const REGIONS: RegionLayer[] = [
       "Telur",
       "Kirab Dugderan",
     ],
+    mapQuery: "Pasar Johar Semarang",
     photos: [],
     defaultPosition: { x: 0.36, y: 0.235 },
   },

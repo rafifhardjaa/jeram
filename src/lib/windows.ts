@@ -17,6 +17,17 @@ const UTILITY_META: Record<
   Exclude<WindowId, RegionId>,
   Omit<WindowMeta, "id">
 > = {
+  cerita: {
+    title: "Cerita Kota",
+    kicker: "Garis waktu",
+    badge: "C",
+    accentColor: "#8F3A1F",
+    accentInk: "#8F3A1F",
+    accentSoft: "#F3E4D8",
+    position: { x: 0.17, y: 0.13 },
+    sizeClass:
+      "w-[min(40rem,calc(100vw-13rem))] h-[min(36rem,calc(100vh-10rem))]",
+  },
   galeri: {
     title: "Galeri Foto",
     kicker: "Arsip visual",
@@ -29,8 +40,8 @@ const UTILITY_META: Record<
       "w-[min(52rem,calc(100vw-13rem))] h-[min(38rem,calc(100vh-9rem))]",
   },
   peta: {
-    title: "Peta Lapisan",
-    kicker: "Peta imajiner",
+    title: "Peta Kota",
+    kicker: "Peta Google",
     badge: "P",
     accentColor: "#4B7A63",
     accentInk: "#2F5543",
@@ -101,12 +112,14 @@ export const WINDOW_META: Record<WindowId, WindowMeta> = {
     sizeClass:
       "w-[min(46rem,calc(100vw-13rem))] h-[min(35rem,calc(100vh-10rem))]",
   },
+  cerita: { id: "cerita", ...UTILITY_META.cerita },
   galeri: { id: "galeri", ...UTILITY_META.galeri },
   peta: { id: "peta", ...UTILITY_META.peta },
   kamus: { id: "kamus", ...UTILITY_META.kamus },
 };
 
 export const DOCK_WINDOWS: WindowId[] = [
+  "cerita",
   "kota-lama",
   "pecinan",
   "kauman",

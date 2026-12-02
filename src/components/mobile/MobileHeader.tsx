@@ -5,7 +5,7 @@ import { LiveClock } from "@/components/ui/LiveClock";
 
 export function MobileHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-clay/70 bg-canvas/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-clay/70 bg-canvas">
       <div className="flex items-center gap-3 px-4 py-3">
         <BrandMark className="size-9" />
         <div className="min-w-0 flex-1">

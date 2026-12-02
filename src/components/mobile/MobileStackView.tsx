@@ -8,12 +8,14 @@ import { GalleryWindow } from "@/components/desktop/GalleryWindow";
 import { BottomTabBar } from "@/components/mobile/BottomTabBar";
 import { MobileHeader } from "@/components/mobile/MobileHeader";
 import { LayerBadge } from "@/components/ui/LayerBadge";
+import { GoogleMapEmbed } from "@/components/widgets/GoogleMapEmbed";
 import { KamusSemarang } from "@/components/widgets/KamusSemarang";
-import { MapCanvas } from "@/components/widgets/MapCanvas";
 import { RegionStory } from "@/components/widgets/RegionStory";
+import { StoryTimeline } from "@/components/widgets/StoryTimeline";
 import { WarakExplorer } from "@/components/widgets/WarakExplorer";
 import { PHOTOS } from "@/data/credits";
 import { REGION_MAP, REGIONS } from "@/data/regions";
+import { cn } from "@/lib/utils";
 import { useWindowStore } from "@/store/useWindowStore";
 import type { RegionId } from "@/types/culture";
 
@@ -129,7 +131,7 @@ export function MobileStackView() {
             <HeroPhoto
               photoId={PHOTOS.marba.id}
               label="01 · Kota Lama"
-              sizes="(max-width: 768px) 60vw, 360px"
+              sizes="(max-width: 768px) 53vw, 360px"
               className="aspect-[4/5]"
               priority
             />
@@ -238,9 +240,21 @@ export function MobileStackView() {
           </div>
         </section>
 
-        <section id="galeri" className="scroll-mt-20 px-4 py-8">
+        <section id="cerita" className="scroll-mt-20 px-4 py-8">
           <SectionTitle
             index="02"
+            eyebrow="Garis waktu"
+            title="Enam titik yang membentuk kota"
+            description="Dari kanal VOC sampai kirab Warak Ngendog, setiap peristiwa menambah lapisan baru pada wajah Semarang."
+          />
+          <div className="mt-5 rounded-2xl border border-clay bg-paper p-4 shadow-window">
+            <StoryTimeline onSelectRegion={goToRegion} />
+          </div>
+        </section>
+
+        <section id="galeri" className="scroll-mt-20 px-4 py-8">
+          <SectionTitle
+            index="03"
             eyebrow="Arsip visual"
             title="Foto dari empat lapisan"
             description="Kumpulan foto Kota Semarang dari Unsplash, lengkap dengan cerita dan nama fotografernya."
@@ -252,13 +266,48 @@ export function MobileStackView() {
 
         <section id="peta" className="scroll-mt-20 px-4 py-8">
           <SectionTitle
-            index="03"
-            eyebrow="Peta imajiner"
-            title="Lihat bagaimana lapisan bertemu"
-            description="Peta ini bukan batas administrasi. Ia menggambarkan kedekatan cerita antara kota lama, pecinan, kauman, dan Warak Ngendog."
+            index="04"
+            eyebrow="Peta asli"
+            title="Temukan tiap lapisan di peta"
+            description="Peta Google asli Kota Semarang. Pilih kawasan untuk memindahkan titik, dan peta baru dimuat saat kamu memintanya agar halaman tetap ringan."
           />
           <div className="mt-5 rounded-2xl border border-clay bg-paper p-4 shadow-window">
-            <MapCanvas selectedId={selectedZone} onSelect={setSelectedZone} />
+            <div className="flex flex-wrap gap-1.5">
+              {REGIONS.map((region) => {
+                const active = region.id === selectedZone;
+
+                return (
+                  <button
+                    key={region.id}
+                    type="button"
+                    onClick={() => setSelectedZone(region.id)}
+                    aria-pressed={active}
+                    className={cn(
+                      "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.04em] transition",
+                      active
+                        ? "border-transparent text-paper"
+                        : "border-clay text-umber hover:text-ink",
+                    )}
+                    style={
+                      active ? { backgroundColor: region.accentInk } : undefined
+                    }
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full"
+                      style={{ backgroundColor: region.accentColor }}
+                    />
+                    {region.number} {region.shortTitle}
+                  </button>
+                );
+              })}
+            </div>
+
+            <GoogleMapEmbed
+              query={selectedRegion.mapQuery}
+              label={selectedRegion.shortTitle}
+              className="mt-3"
+            />
             <p className="mt-2 font-mono text-[9px] tracking-[0.04em] text-umber">
               Pilih salah satu lapisan untuk membaca ringkasannya.
             </p>
@@ -267,7 +316,7 @@ export function MobileStackView() {
               <p className="font-mono text-[9px] tracking-[0.12em] text-umber uppercase">
                 Lapisan {selectedRegion.number} · {selectedRegion.era}
               </p>
-              <h3 className="mt-1 font-display text-xl leading-tight text-ink">
+              <h3 className="mt-1 font-display text-xl leading-tight font-bold text-ink">
                 {selectedRegion.title}
               </h3>
               <p className="mt-1.5 text-xs leading-5 text-umber">
@@ -287,7 +336,7 @@ export function MobileStackView() {
 
         <section id="kamus" className="scroll-mt-20 px-4 py-8">
           <SectionTitle
-            index="04"
+            index="05"
             eyebrow="Kosakata lokal"
             title="Kamus Semarangan"
             description="Dari dugderan sampai wingko, kenali kata-kata yang tumbuh bersama kota ini."
@@ -302,8 +351,8 @@ export function MobileStackView() {
             <p className="font-display text-2xl text-ink">Semarang OS</p>
             <p className="mt-2 text-xs leading-5 text-umber">
               Proyek eksplorasi budaya Kota Semarang. Seluruh foto berasal dari
-              Unsplash dan digunakan dengan kredit lengkap. Tidak ada akun,
-              pelacak iklan, atau data pribadi yang dikumpulkan.
+              Unsplash dan digunakan dengan kredit lengkap. Tidak ada akun atau
+              pelacak iklan. Peta Google hanya dimuat saat kamu menekannya.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-4 font-mono text-[10px] tracking-[0.04em]">
               <Link

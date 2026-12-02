@@ -120,7 +120,7 @@ export function PhotoGallery({
               )}
             >
               <LazyPhoto photo={photo} sizes={imageSizes} />
-              <span className="absolute right-2 bottom-2 rounded-full bg-ink/80 px-2 py-1 font-mono text-[9px] tracking-[0.12em] text-paper uppercase opacity-0 backdrop-blur-sm transition group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="absolute right-2 bottom-2 rounded-full bg-ink/80 px-2 py-1 font-mono text-[9px] tracking-[0.12em] text-paper uppercase opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
                 Perbesar
               </span>
             </span>

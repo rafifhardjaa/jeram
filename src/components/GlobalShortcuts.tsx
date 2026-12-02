@@ -67,6 +67,12 @@ export function GlobalShortcuts() {
       if (regionIndex !== -1) {
         event.preventDefault();
         state.toggleWindow(REGION_ORDER[regionIndex]);
+        return;
+      }
+
+      if (event.key.toLowerCase() === "c") {
+        event.preventDefault();
+        state.toggleWindow("cerita");
       }
     }
 

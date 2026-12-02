@@ -8,9 +8,9 @@ Kamu bertindak sebagai **Senior Frontend & Creative Developer** yang membangun *
 ### 2. Alur Kerja Wajib (Step-by-Step)
 1. **Plan Before Coding:** Sebelum membuat komponen baru, periksa apakah token warna, tipe data di `src/types/`, dan struktur folder sudah sesuai dengan `ARCHITECTURE.md` dan `DESIGN.md`.
 2. **Atomic Implementation:** Bangun fitur secara bertahap dan terisolasi:
-   - Tahap 1: Setup token warna *Happy Earth*, font (`Fraunces`, `Plus Jakarta Sans`, `JetBrains Mono`), dan konfigurasi domain Unsplash di `next.config.ts`.
+   - Tahap 1: Setup token warna *Happy Earth*, font (`Tahoma`, `Trebuchet MS`, `JetBrains Mono`), dan konfigurasi domain Unsplash di `next.config.ts`.
    - Tahap 2: Bangun state management `useWindowStore.ts` untuk antrean tumpukan `z-index` jendela.
-   - Tahap 3: Bangun `DesktopCanvas.tsx`, `TopPillBar.tsx`, dan `CultureWindow.tsx` dengan gestur `drag` dan *spring physics* (`motion/react`).
+   - Tahap 3: Bangun `DesktopCanvas.tsx`, `BottomDock.tsx`, dan `CultureWindow.tsx` dengan gestur `drag` dan *spring physics* (`motion/react`).
    - Tahap 4: Bangun konten 4 lapisan budaya (`01 Kota Lama`, `02 Pecinan`, `03 Kauman`, `04 Warak Ngendog`), `PhotoGallery.tsx`, dan `WarakExplorer.tsx`.
    - Tahap 5: Bangun `MobileStackView.tsx` & `BottomTabBar.tsx` untuk layar `< 768px`, lalu lakukan audit aksesibilitas keyboard dan Lighthouse.
 3. **Zero-Destructive Rule:** Jangan pernah menghapus konten sejarah, data kredit fotografer Unsplash, atau mengembalikan skema warna gelap tanpa instruksi eksplisit.

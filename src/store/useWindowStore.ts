@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { PHOTO_LIST } from "@/data/credits";
 import type { WindowId } from "@/types/culture";
 
-const INITIAL_OPEN: WindowId[] = ["warak", "kota-lama"];
+const INITIAL_OPEN: WindowId[] = ["cerita", "kota-lama"];
 
 export interface WindowStoreState {
   openWindows: WindowId[];

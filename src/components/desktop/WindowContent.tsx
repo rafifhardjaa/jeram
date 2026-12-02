@@ -1,10 +1,14 @@
+"use client";
+
 import { GalleryWindow } from "@/components/desktop/GalleryWindow";
 import { MapWindow } from "@/components/desktop/MapWindow";
 import { KamusSemarang } from "@/components/widgets/KamusSemarang";
 import { RegionStory } from "@/components/widgets/RegionStory";
+import { StoryTimeline } from "@/components/widgets/StoryTimeline";
 import { WarakExplorer } from "@/components/widgets/WarakExplorer";
 import { getRegion } from "@/data/regions";
 import { isRegionWindow } from "@/lib/utils";
+import { useWindowStore } from "@/store/useWindowStore";
 import type { RegionLayer, WindowId } from "@/types/culture";
 
 interface WindowContentProps {
@@ -44,8 +48,23 @@ function RegionWindowContent({ region }: { region: RegionLayer }) {
 }
 
 export function WindowContent({ id }: WindowContentProps) {
+  const toggleWindow = useWindowStore((state) => state.toggleWindow);
+
   if (isRegionWindow(id)) {
     return <RegionWindowContent region={getRegion(id)} />;
+  }
+
+  if (id === "cerita") {
+    return (
+      <div className="p-4 sm:p-5">
+        <p className="max-w-prose text-sm leading-7 text-umber">
+          Kota Semarang tumbuh dari peristiwa yang saling menumpuk. Ikuti enam
+          titik pentingnya, lalu buka kawasan yang ingin kamu telusuri lebih
+          dalam.
+        </p>
+        <StoryTimeline onSelectRegion={toggleWindow} className="mt-4" />
+      </div>
+    );
   }
 
   if (id === "galeri") {

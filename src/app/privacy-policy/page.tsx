@@ -61,7 +61,8 @@ export default function PrivacyPolicyPage() {
               <p>
                 Kami tidak menggunakan pelacak iklan pihak ketiga, tidak
                 menjual data interaksi, dan tidak mengirim data kunjungan ke
-                server mana pun.
+                server mana pun di luar permintaan peta yang kamu picu sendiri
+                (lihat bagian 3).
               </p>
             </div>
           </section>
@@ -82,7 +83,27 @@ export default function PrivacyPolicyPage() {
 
           <section>
             <h2 className="font-display text-2xl text-ink">
-              3. Lisensi dan atribusi gambar
+              3. Peta Google
+            </h2>
+            <div className="mt-3 space-y-3 text-sm leading-7 text-umber">
+              <p>
+                Jendela peta memakai layanan Google Maps. Peta tidak dimuat saat
+                halaman dibuka. Ia baru dimuat setelah kamu menekan tombol
+                tampilkan peta, sehingga tidak ada permintaan ke Google sebelum
+                kamu memintanya.
+              </p>
+              <p>
+                Setelah dimuat, Google dapat menempatkan cookie atau
+                mengumpulkan data teknis sesuai kebijakan privasi Google. Kami
+                tidak mengirim data tambahan apa pun ke Google selain kata
+                pencarian lokasi yang kamu pilih sendiri.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="font-display text-2xl text-ink">
+              4. Lisensi dan atribusi gambar
             </h2>
             <div className="mt-3 space-y-3 text-sm leading-7 text-umber">
               <p>
@@ -101,7 +122,7 @@ export default function PrivacyPolicyPage() {
 
           <section>
             <h2 className="font-display text-2xl text-ink">
-              4. Kredit fotografer
+              5. Kredit fotografer
             </h2>
             <p className="mt-2 text-sm leading-7 text-umber">
               Terima kasih kepada para fotografer yang mendokumentasikan sudut
@@ -144,7 +165,7 @@ export default function PrivacyPolicyPage() {
 
           <section>
             <h2 className="font-display text-2xl text-ink">
-              5. Kontak pengembang
+              6. Kontak pengembang
             </h2>
             <div className="mt-3 space-y-3 text-sm leading-7 text-umber">
               <p>

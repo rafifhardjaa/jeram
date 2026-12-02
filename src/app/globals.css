@@ -16,10 +16,11 @@
   --color-teal: #3d8387;
   --color-teal-deep: #245558;
 
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo,
-    monospace;
+  --font-display: "Trebuchet MS", "Trebuchet", "Lucida Grande", Tahoma,
+    sans-serif;
+  --font-sans: Tahoma, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), "Lucida Console", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
 
   --radius-window: 1rem;
 
@@ -49,7 +50,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
 
@@ -113,27 +114,7 @@
     background-clip: padding-box;
   }
 
-  .canvas-lines {
-    background-image:
-      radial-gradient(
-        circle at 76% 18%,
-        rgb(229 162 54 / 0.14),
-        transparent 28rem
-      ),
-      repeating-linear-gradient(
-        0deg,
-        rgb(38 30 24 / 0.018) 0px,
-        rgb(38 30 24 / 0.018) 1px,
-        transparent 1px,
-        transparent 5px
-      );
-  }
-
   .mobile-tabbar {
     bottom: max(0.75rem, env(safe-area-inset-bottom));
-  }
-
-  .window-title-shadow {
-    text-shadow: 0 1px 0 rgb(255 253 249 / 0.8);
   }
 }

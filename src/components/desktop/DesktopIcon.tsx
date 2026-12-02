@@ -6,6 +6,7 @@ import {
   Images,
   Info,
   Map,
+  ScrollText,
 } from "lucide-react";
 import { useWindowStore } from "@/store/useWindowStore";
 import type { WindowId } from "@/types/culture";
@@ -74,8 +75,9 @@ const SHORTCUTS: Array<{
   icon: typeof Images;
   accent: string;
 }> = [
+  { id: "cerita", label: "Cerita Kota", icon: ScrollText, accent: "#8F3A1F" },
   { id: "galeri", label: "Galeri Foto", icon: Images, accent: "#8F3A1F" },
-  { id: "peta", label: "Peta Lapisan", icon: Map, accent: "#2F5543" },
+  { id: "peta", label: "Peta Kota", icon: Map, accent: "#2F5543" },
   { id: "kamus", label: "Kamus Semarang", icon: BookOpen, accent: "#245558" },
 ];
 

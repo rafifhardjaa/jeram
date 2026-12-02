@@ -78,7 +78,7 @@ export function PhotoLightbox() {
       {photo ? (
         <m.div
           key="photo-lightbox"
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-ink/70 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-ink/80 p-3 sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -111,7 +111,7 @@ export function PhotoLightbox() {
                 type="button"
                 onClick={() => stepPhoto(-1)}
                 aria-label="Foto sebelumnya"
-                className="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-paper/20 bg-ink/55 text-paper backdrop-blur-sm transition hover:bg-ink/80"
+                className="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-paper/20 bg-ink/55 text-paper transition hover:bg-ink/80"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
@@ -119,7 +119,7 @@ export function PhotoLightbox() {
                 type="button"
                 onClick={() => stepPhoto(1)}
                 aria-label="Foto berikutnya"
-                className="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-paper/20 bg-ink/55 text-paper backdrop-blur-sm transition hover:bg-ink/80"
+                className="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-paper/20 bg-ink/55 text-paper transition hover:bg-ink/80"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />
               </button>
